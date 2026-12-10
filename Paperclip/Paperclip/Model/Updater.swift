@@ -44,11 +44,11 @@ final class Updater: ObservableObject {
 
     init() {
         let d = UserDefaults.standard
-        manifestURL = d.string(forKey: "manifestURL") ?? "https://ipa.dipherant.xyz/paperclip/update.json"
+        manifestURL = d.string(forKey: "manifestURL") ?? "https://apps.dipherant.xyz/paperclip/update.json"
         auto = d.object(forKey: "autoUpdate") as? Bool ?? true
         installer = InstallerKind(rawValue: d.string(forKey: "installer") ?? "") ?? .livecontainer
         if ProcessInfo.processInfo.arguments.contains("-demo") {
-            manifest = UpdateManifest(version: "1.1.0", build: 2, ipa: "https://ipa.dipherant.xyz/paperclip/Paperclip.ipa",
+            manifest = UpdateManifest(version: "1.1.0", build: 2, ipa: "https://apps.dipherant.xyz/paperclip/Paperclip.ipa",
                                       notes: "Nouveau fil de discussion, approbations plus rapides.", date: nil)
             lastCheck = Date().addingTimeInterval(-120)
         }

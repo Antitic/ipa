@@ -18,18 +18,29 @@ trousseau. Rien à copier-coller. Le bouton « Essayer la démo » ouvre l'appli
 La discussion avec un agent passe par un ticket « Discussion avec … » assigné à l'agent : tes messages
 sont des commentaires, la réponse arrive quand l'agent se réveille.
 
-## Mises à jour automatiques
+## Mises à jour automatiques (apps.dipherant.xyz)
 
-L'appli lit `update.json` sur ton serveur (`https://ipa.dipherant.xyz/paperclip/update.json` par défaut,
-modifiable) :
+L'appli lit `https://apps.dipherant.xyz/paperclip/update.json` (modifiable dans Réglages) :
 
 ```json
-{"version":"1.0.0","build":1,"ipa":"https://…/Paperclip.ipa","notes":"…"}
+{"version":"1.0.0","build":1,"ipa":"https://apps.dipherant.xyz/paperclip/Paperclip.ipa","sha256":"…","notes":"…"}
 ```
 
-Si le `build` est plus récent que celui installé, Réglages propose d'installer : l'appli ouvre
-`livecontainer://install?url=…` (ou SideStore / AltStore, au choix). iOS interdit à une appli de se
-remplacer elle-même : c'est l'outil d'installation qui fait le remplacement.
+Si le `build` est plus récent que celui installé, Réglages affiche « Version X disponible » (pastille sur
+l'onglet) et propose d'installer : l'appli ouvre `livecontainer://install?url=…` (ou SideStore / AltStore,
+au choix). iOS interdit à une appli de se remplacer elle-même : c'est l'outil d'installation qui le fait.
+La vérification a lieu à chaque ouverture de l'appli.
+
+Côté serveur (homelab, `/home/neo/apps`) :
+
+- `server.js` : serveur statique Node sur le port 8650, publié par le tunnel Cloudflare (`apps.dipherant.xyz`),
+  avec une page d'accueil qui liste les applis ;
+- `sync.py` + `apps-sync.timer` : toutes les 5 minutes, recopie la dernière release GitHub `paperclip-v*`
+  dans `public/paperclip/` et écrit `update.json` ;
+- `apps-dipherant.service` : le serveur.
+
+Sortir une mise à jour = augmenter `CURRENT_PROJECT_VERSION` dans `project.yml` et pousser : GitHub
+compile, le serveur la récupère dans les cinq minutes, l'appli la propose.
 
 ## Fabrication
 
