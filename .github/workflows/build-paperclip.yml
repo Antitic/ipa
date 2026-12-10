@@ -1,0 +1,126 @@
+name: Build Paperclip IPA
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "Paperclip/**"
+      - ".github/workflows/build-paperclip.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    working-directory: Paperclip
+
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Choisir la dernière version de Xcode
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+          xcodebuild -version
+      - name: Installer XcodeGen
+        run: brew install xcodegen
+      - name: Générer le projet Xcode
+        run: xcodegen generate
+      - name: Compiler l'IPA (sans signature)
+        run: |
+          if ! xcodebuild \
+            -project Paperclip.xcodeproj -scheme Paperclip -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build > build.log 2>&1; then
+            grep -E "error:" build.log | head -50
+            exit 1
+          fi
+          grep -E "\*\* BUILD" build.log
+          test -f build/Build/Products/Release-iphoneos/Paperclip.app/Paperclip
+      - name: Créer l'IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/Paperclip.app Payload/
+          zip -qry Paperclip.ipa Payload
+          ls -lh Paperclip.ipa
+      - name: Écrire le manifeste de mise à jour
+        run: |
+          VER=$(awk -F'"' '/MARKETING_VERSION/ {print $2; exit}' project.yml)
+          BUILD=$(awk -F'"' '/CURRENT_PROJECT_VERSION/ {print $2; exit}' project.yml)
+          cat > update.json <<EOF
+          {"version":"$VER","build":$BUILD,"ipa":"https://github.com/${{ github.repository }}/releases/download/paperclip-v$VER/Paperclip.ipa","date":"$(date -u +%Y-%m-%dT%H:%M:%SZ)"}
+          EOF
+          sed -i 's/^ *//' update.json
+          cat update.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Paperclip-ipa
+          path: |
+            Paperclip/Paperclip.ipa
+            Paperclip/update.json
+      - name: Déterminer la version
+        id: version
+        run: echo "tag=paperclip-v$(awk -F'"' '/MARKETING_VERSION/ {print $2; exit}' project.yml)" >> "$GITHUB_OUTPUT"
+      - name: Publier la release
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: Paperclip ${{ steps.version.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          files: |
+            Paperclip/Paperclip.ipa
+            Paperclip/update.json
+          overwrite_files: true
+          make_latest: false
+          body: |
+            IPA non signée de Paperclip (client iPhone de ta société d'agents), design Liquid Glass.
+            Installe-la avec LiveContainer, SideStore, AltStore ou Sideloadly.
+
+      # ---- Captures d'écran sur le simulateur iOS ----
+      - name: Compiler pour le simulateur
+        run: |
+          xcodebuild \
+            -project Paperclip.xcodeproj -scheme Paperclip -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build-sim \
+            CODE_SIGNING_ALLOWED=NO build > build-sim.log 2>&1 || { grep -E "error:" build-sim.log | head -30; exit 1; }
+      - name: Prendre les captures
+        run: |
+          mkdir -p shots
+          DEV=$(xcrun simctl list devices available | grep -E "iPhone 1[5-9] Pro \(" | grep -v Max | head -1 | grep -oE '[0-9A-F]{8}-([0-9A-F]{4}-){3}[0-9A-F]{12}')
+          [ -z "$DEV" ] && DEV=$(xcrun simctl list devices available | grep -E "iPhone" | head -1 | grep -oE '[0-9A-F]{8}-([0-9A-F]{4}-){3}[0-9A-F]{12}')
+          echo "Simulateur : $DEV"
+          xcrun simctl boot "$DEV" || true
+          xcrun simctl bootstatus "$DEV" -b
+          xcrun simctl status_bar "$DEV" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 || true
+          APP=build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app
+          xcrun simctl install "$DEV" "$APP"
+          shot() { # nom, args...
+            NAME=$1; shift
+            xcrun simctl terminate "$DEV" com.antitic.paperclip 2>/dev/null || true
+            xcrun simctl launch "$DEV" com.antitic.paperclip -demo "$@" >/dev/null
+            sleep 4
+            xcrun simctl io "$DEV" screenshot "shots/$NAME.png"
+          }
+          shot 1-accueil -tab 0
+          shot 2-agents -tab 1
+          shot 3-chat -tab 1 -chat YES
+          shot 4-taches -tab 2
+          shot 5-reglages -tab 3
+          ls -la shots
+      - name: Publier les captures et les journaux
+        if: always()
+        run: |
+          rm -rf /tmp/pub && mkdir -p /tmp/pub
+          cp -R shots /tmp/pub/ 2>/dev/null || true
+          cp build.log build-sim.log /tmp/pub/ 2>/dev/null || true
+          cd /tmp/pub
+          git init -q -b paperclip-screenshots
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -qm "Captures et journaux Paperclip (${{ github.sha }})" || true
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" paperclip-screenshots
