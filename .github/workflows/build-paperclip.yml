@@ -50,10 +50,8 @@ jobs:
         run: |
           VER=$(awk -F'"' '/MARKETING_VERSION/ {print $2; exit}' project.yml)
           BUILD=$(awk -F'"' '/CURRENT_PROJECT_VERSION/ {print $2; exit}' project.yml)
-          cat > update.json <<EOF
-          {"version":"$VER","build":$BUILD,"ipa":"https://github.com/${{ github.repository }}/releases/download/paperclip-v$VER/Paperclip.ipa","date":"$(date -u +%Y-%m-%dT%H:%M:%SZ)"}
-          EOF
-          sed -i 's/^ *//' update.json
+          URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/paperclip-v${VER}/Paperclip.ipa"
+          printf '{"version":"%s","build":%s,"ipa":"%s","date":"%s"}\n' "$VER" "$BUILD" "$URL" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > update.json
           cat update.json
       - uses: actions/upload-artifact@v4
         with:
