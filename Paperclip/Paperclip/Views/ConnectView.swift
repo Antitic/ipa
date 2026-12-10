@@ -39,8 +39,14 @@ struct ConnectView: View {
                     .buttonStyle(GlassButtonStyle(prominent: true))
                     .disabled(store.connecting)
 
+                    if let u = store.approvalURL {
+                        Link(destination: u) {
+                            Text("Ouvrir la page d'autorisation").frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(GlassButtonStyle())
+                    }
                     if store.waitingApproval {
-                        Text("Autorise « Paperclip pour iPhone » dans la page qui vient de s'ouvrir, puis reviens ici.")
+                        Text("Autorise « Paperclip pour iPhone » dans la page d'autorisation (connecte-toi à Paperclip si besoin), puis reviens ici.")
                             .font(.footnote).multilineTextAlignment(.center).foregroundStyle(.white.opacity(0.7))
                     }
                     if let e = store.connectError {

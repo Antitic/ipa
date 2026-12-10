@@ -16,6 +16,7 @@ final class Store: ObservableObject {
     @Published var connecting = false
     @Published var waitingApproval = false
     @Published var connectError: String?
+    @Published var approvalURL: URL?
 
     var api: APIClient?
 
@@ -98,7 +99,7 @@ final class Store: ObservableObject {
         UserDefaults.standard.set(url, forKey: "baseURL")
         connecting = true
         connectError = nil
-        defer { connecting = false; waitingApproval = false }
+        defer { connecting = false; waitingApproval = false; approvalURL = nil }
         let client = APIClient(baseURL: url, token: nil)
         do {
             let data = try await client.raw("/cli-auth/challenges", method: "POST",
@@ -111,12 +112,16 @@ final class Store: ObservableObject {
             }
             var approval = obj["approvalUrl"] as? String
             if approval == nil, let p = obj["approvalPath"] as? String { approval = client.baseURL + p }
-            if let a = approval, let u = URL(string: a) { _ = await UIApplication.shared.open(u) }
             waitingApproval = true
+            if let a = approval, let u = URL(string: a) {
+                approvalURL = u
+                _ = await UIApplication.shared.open(u)
+            }
             for _ in 0..<180 {
                 try await Task.sleep(nanoseconds: 2_000_000_000)
-                let d = try await client.raw("/cli-auth/challenges/\(id)", query: [URLQueryItem(name: "token", value: secret)])
-                if let o = try JSONSerialization.jsonObject(with: d) as? [String: Any], let st = o["status"] as? String {
+                // Réseau coupé pendant que l'app est en arrière-plan : on réessaie sans planter.
+                guard let d = try? await client.raw("/cli-auth/challenges/\(id)", query: [URLQueryItem(name: "token", value: secret)]) else { continue }
+                if let o = try? JSONSerialization.jsonObject(with: d) as? [String: Any], let st = o["status"] as? String {
                     if st == "approved" {
                         Keychain.set(boardToken, for: "boardToken")
                         api = APIClient(baseURL: url, token: boardToken)
