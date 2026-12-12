@@ -27,6 +27,16 @@ enum JSON: Codable, Hashable {
         }
     }
 
+    var any: Any {
+        switch self {
+        case .string(let s): return s
+        case .number(let n): return n == n.rounded() && abs(n) < 1e15 ? Int(n) as Any : n as Any
+        case .bool(let b): return b
+        case .array(let a): return a.map(\.any)
+        case .object(let o): return o.mapValues(\.any)
+        case .null: return NSNull()
+        }
+    }
     var string: String? { if case .string(let s) = self { return s }; return nil }
     subscript(key: String) -> JSON? { if case .object(let o) = self { return o[key] }; return nil }
 }
@@ -48,6 +58,8 @@ struct Agent: Codable, Identifiable, Hashable {
     var budgetMonthlyCents: Double?
     var spentMonthlyCents: Double?
     var reportsTo: String?
+    var adapterType: String? = nil
+    var adapterConfig: JSON? = nil
 
     var isRunning: Bool { status == "running" }
     var isPaused: Bool { status == "paused" }

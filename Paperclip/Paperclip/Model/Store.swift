@@ -21,7 +21,48 @@ final class Store: ObservableObject {
     @Published var connectError: String?
     @Published var approvalURL: URL?
 
+    @Published var pinned = Set(UserDefaults.standard.stringArray(forKey: "pinnedChats") ?? []) {
+        didSet { UserDefaults.standard.set(Array(pinned), forKey: "pinnedChats") }
+    }
+    @Published var archived = Set(UserDefaults.standard.stringArray(forKey: "archivedChats") ?? []) {
+        didSet { UserDefaults.standard.set(Array(archived), forKey: "archivedChats") }
+    }
+    @Published var chatNames = (UserDefaults.standard.dictionary(forKey: "chatNames") as? [String: String]) ?? [:] {
+        didSet { UserDefaults.standard.set(chatNames, forKey: "chatNames") }
+    }
+
     var api: APIClient?
+
+    func chatName(_ a: Agent) -> String { chatNames[a.id] ?? a.name }
+    func togglePin(_ a: Agent) { if pinned.remove(a.id) == nil { pinned.insert(a.id); archived.remove(a.id) } }
+    func toggleArchive(_ a: Agent) { if archived.remove(a.id) == nil { archived.insert(a.id); pinned.remove(a.id) } }
+    func rename(_ a: Agent, _ name: String) {
+        let n = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        chatNames[a.id] = (n.isEmpty || n == a.name) ? nil : n
+    }
+
+    /// Nouvel agent : reprend le moteur et les réglages d'un agent existant (sans ses consignes).
+    func createAgent(name: String, role: String, mission: String, model: Agent) async -> Bool {
+        if demo {
+            agents.append(Agent(id: UUID().uuidString, name: name, role: role, title: mission.isEmpty ? nil : mission, status: "idle"))
+            return true
+        }
+        guard let api, let cid = company?.id, let type = model.adapterType else {
+            error = "Impossible de lire les réglages de l'agent modèle."
+            return false
+        }
+        let config = ((model.adapterConfig?.any as? [String: Any]) ?? [:]).filter { !$0.key.hasPrefix("instructions") }
+        var body: [String: Any] = ["name": name, "role": role, "adapterType": type, "adapterConfig": config]
+        if !mission.isEmpty { body["title"] = mission; body["capabilities"] = mission }
+        do {
+            _ = try await api.raw("/companies/\(cid)/agent-hires", method: "POST", body: body)
+            await refresh()
+            return true
+        } catch {
+            self.error = error.localizedDescription
+            return false
+        }
+    }
 
     var pendingApprovals: [Approval] { approvals.filter { ($0.status ?? "pending") == "pending" || $0.status == "revision_requested" } }
     var openIssues: [Issue] { issues.filter { !["done", "cancelled"].contains($0.status ?? "") } }
@@ -263,6 +304,59 @@ final class ChatModel: ObservableObject {
     let agent: Agent
     private var issueId: String?
     private var seeded = false
+    @Published var live = ""
+    @Published var attachments: [PendingFile] = []
+    private var runId: String?
+    private var offset = 0
+    private var line = ""
+    private var stdout = ""
+    private var itemId = ""
+
+    /// Lit le journal de l'exécution en cours et affiche le texte au fil de l'eau.
+    func stream(_ store: Store) async {
+        guard !store.demo, let api = store.api, let id = issueId else { return }
+        guard let d = try? await api.raw("/issues/\(id)/live-runs"),
+              let runs = try? JSONSerialization.jsonObject(with: d) as? [[String: Any]] else { return }
+        let run = runs.first { ($0["status"] as? String) == "running" } ?? runs.first
+        guard let rid = (run?["id"] ?? run?["runId"]) as? String else {
+            if runId != nil {
+                runId = nil
+                await reload(store)
+                live = ""
+                typing = false
+            }
+            return
+        }
+        if rid != runId { runId = rid; offset = 0; line = ""; stdout = ""; itemId = ""; live = "" }
+        typing = live.isEmpty
+        guard let ld = try? await api.raw("/heartbeat-runs/\(rid)/log", query: [URLQueryItem(name: "offset", value: "\(offset)"), URLQueryItem(name: "limitBytes", value: "256000")]),
+              let o = try? JSONSerialization.jsonObject(with: ld) as? [String: Any],
+              let content = o["content"] as? String, !content.isEmpty else { return }
+        offset = (o["nextOffset"] as? Int) ?? (offset + content.utf8.count)
+        line += content
+        var records = line.components(separatedBy: "\n")
+        line = records.removeLast()
+        for r in records {
+            guard let j = Self.object(r), j["stream"] as? String == "stdout", let chunk = j["chunk"] as? String else { continue }
+            stdout += chunk
+        }
+        var events = stdout.components(separatedBy: "\n")
+        stdout = events.removeLast()
+        for e in events {
+            guard let ev = Self.object(e)?["event"] as? [String: Any], ev["eventType"] as? String == "item.delta",
+                  let p = ev["payload"] as? [String: Any], p["kind"] as? String == "agentMessage",
+                  let text = p["text"] as? String else { continue }
+            let item = ev["itemId"] as? String ?? ""
+            if !live.isEmpty && item != itemId { live += "\n\n" }
+            itemId = item
+            live += text
+        }
+        if !live.isEmpty { typing = false }
+    }
+
+    private static func object(_ s: String) -> [String: Any]? {
+        (try? JSONSerialization.jsonObject(with: Data(s.utf8))) as? [String: Any]
+    }
 
     init(agent: Agent) { self.agent = agent }
 
@@ -298,15 +392,25 @@ final class ChatModel: ObservableObject {
 
     func send(_ text: String, _ store: Store) async {
         let t = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !t.isEmpty else { return }
-        let local = ChatMessage(id: UUID().uuidString, text: t, mine: true, pending: true)
+        let files = attachments
+        guard !t.isEmpty || !files.isEmpty else { return }
+        let names = files.map { "📎 \($0.name)" }.joined(separator: "\n")
+        let full = [t, names].filter { !$0.isEmpty }.joined(separator: "\n")
+        attachments = []
+        let local = ChatMessage(id: UUID().uuidString, text: full, mine: true, pending: true)
         messages.append(local)
         if store.demo {
             messages[messages.count - 1].pending = false
             typing = true
             try? await Task.sleep(nanoseconds: 1_100_000_000)
             typing = false
-            messages.append(Demo.reply(to: t, agent: agent))
+            let reply = Demo.reply(to: full, agent: agent)
+            for word in reply.text.split(separator: " ") {
+                live += (live.isEmpty ? "" : " ") + word
+                try? await Task.sleep(nanoseconds: 90_000_000)
+            }
+            live = ""
+            messages.append(reply)
             return
         }
         guard let api = store.api, let cid = store.company?.id else { return }
@@ -316,11 +420,18 @@ final class ChatModel: ObservableObject {
                 issueId = (try? JSONSerialization.jsonObject(with: d) as? [String: Any])?["id"] as? String
             }
             guard let id = issueId else { throw APIError.message("Impossible d'ouvrir la conversation.") }
-            _ = try await api.raw("/issues/\(id)/comments", method: "POST",
-                                  body: ["body": t, "clientRequestId": UUID().uuidString.lowercased()])
+            var ids: [String] = []
+            for f in files {
+                let d = try await api.upload("/companies/\(cid)/issues/\(id)/attachments", file: f.data, name: f.name, mime: f.mime)
+                if let a = (try? JSONSerialization.jsonObject(with: d) as? [String: Any])?["id"] as? String { ids.append(a) }
+            }
+            var body: [String: Any] = ["body": full, "clientRequestId": UUID().uuidString.lowercased()]
+            if !ids.isEmpty { body["attachmentIds"] = ids }
+            _ = try await api.raw("/issues/\(id)/comments", method: "POST", body: body)
             typing = true
         } catch {
             messages.removeAll { $0.id == local.id }
+            attachments = files
             self.error = error.localizedDescription
         }
         await reload(store)

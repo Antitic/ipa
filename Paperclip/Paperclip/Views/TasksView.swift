@@ -258,27 +258,52 @@ struct Composer: View {
     @Binding var text: String
     var placeholder: String
     var sending = false
+    var hasAttachments = false
+    var onPhotos: (() -> Void)? = nil
+    var onFiles: (() -> Void)? = nil
     var onSend: () -> Void
+    @StateObject private var dictation = Dictation()
+
+    private var empty: Bool { text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !hasAttachments }
 
     var body: some View {
-        HStack(alignment: .bottom, spacing: 8) {
+        HStack(alignment: .bottom, spacing: 2) {
+            if let onPhotos, let onFiles {
+                Menu {
+                    Button(action: onPhotos) { Label("Photos", systemImage: "photo") }
+                    Button(action: onFiles) { Label("Fichiers", systemImage: "doc") }
+                } label: {
+                    Image(systemName: "paperclip").font(.system(size: 17)).foregroundStyle(Color.pcMutedFg).frame(width: 40, height: 48)
+                }
+            }
             TextField("", text: $text, prompt: Text(placeholder).foregroundColor(.pcDim), axis: .vertical)
                 .lineLimit(1...6)
                 .font(.inter(15)).foregroundStyle(Color.pcFg)
                 .padding(.horizontal, 12).padding(.vertical, 10)
-            Button(action: onSend) {
+            Button { dictation.toggle(current: text) { text = $0 } } label: {
+                Image(systemName: dictation.active ? "mic.fill" : "mic").font(.system(size: 17))
+                    .foregroundStyle(dictation.active ? Color.stBlocked : Color.pcMutedFg).frame(width: 36, height: 48)
+            }
+            Button {
+                dictation.stop()
+                onSend()
+            } label: {
                 Group {
                     if sending { ProgressView().tint(Color.pcPrimaryFg) }
                     else { Image(systemName: "arrow.up").font(.system(size: 14, weight: .bold)) }
                 }
                 .foregroundStyle(Color.pcPrimaryFg)
                 .frame(width: 36, height: 36)
-                .glassCircle(tint: text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? Color.pcDim : Color.pcPrimary, interactive: true)
+                .glassCircle(tint: empty ? Color.pcDim : Color.pcPrimary, interactive: true)
             }
-            .disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || sending)
+            .disabled(empty || sending)
             .padding(6)
         }
         .glassPanel(18)
         .padding(.horizontal, 12).padding(.top, 8).padding(.bottom, 8)
+        .onDisappear { dictation.stop() }
+        .alert("Dictée", isPresented: Binding(get: { dictation.error != nil }, set: { if !$0 { dictation.error = nil } })) {
+            Button("OK", role: .cancel) {}
+        } message: { Text(dictation.error ?? "") }
     }
 }

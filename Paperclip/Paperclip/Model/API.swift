@@ -55,6 +55,28 @@ final class APIClient {
         return data
     }
 
+    /// Envoi d'un fichier en multipart (champ « file »).
+    func upload(_ path: String, file: Data, name: String, mime: String) async throws -> Data {
+        guard let url = URL(string: baseURL + "/api" + path) else { throw APIError.badURL }
+        let boundary = "pc-\(UUID().uuidString)"
+        var req = URLRequest(url: url)
+        req.httpMethod = "POST"
+        req.timeoutInterval = 120
+        req.setValue(baseURL, forHTTPHeaderField: "Origin")
+        req.setValue(baseURL + "/", forHTTPHeaderField: "Referer")
+        req.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
+        if let token { req.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization") }
+        let safe = name.replacingOccurrences(of: "\"", with: "'").replacingOccurrences(of: "\n", with: " ")
+        var body = Data("--\(boundary)\r\nContent-Disposition: form-data; name=\"file\"; filename=\"\(safe)\"\r\nContent-Type: \(mime)\r\n\r\n".utf8)
+        body.append(file)
+        body.append(Data("\r\n--\(boundary)--\r\n".utf8))
+        let (data, resp) = try await URLSession.shared.upload(for: req, from: body)
+        if let h = resp as? HTTPURLResponse, !(200..<300).contains(h.statusCode) {
+            throw APIError.http(h.statusCode, String(data: data, encoding: .utf8) ?? "")
+        }
+        return data
+    }
+
     func get<T: Decodable>(_ path: String, query: [URLQueryItem] = []) async throws -> T {
         let data = try await raw(path, query: query)
         return try JSONDecoder().decode(T.self, from: data)

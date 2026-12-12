@@ -43,6 +43,8 @@ struct ErrorBanner: View {
 
 struct HomeView: View {
     @EnvironmentObject var store: Store
+    @State private var newTask = false
+    @State private var newAgent = false
 
     var body: some View {
         NavigationStack {
@@ -51,8 +53,11 @@ struct HomeView: View {
                     if let e = store.error { ErrorBanner(text: e) }
                     metrics
                     inbox
+                    pinnedChats
+                    attention
                     running
                     recent
+                    finished
                 }
                 .padding(16)
             }
@@ -64,9 +69,17 @@ struct HomeView: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     if store.loading { ProgressView().tint(Color.pcMutedFg) }
                 }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Menu {
+                        Button { newTask = true } label: { Label("Nouvelle tâche", systemImage: "circle.dashed") }
+                        Button { newAgent = true } label: { Label("Nouvel agent", systemImage: "person.badge.plus") }
+                    } label: { Image(systemName: "plus") }
+                }
             }
             .navigationDestination(for: Issue.self) { IssueDetailView(issue: $0) }
             .navigationDestination(for: Agent.self) { AgentDetailView(agent: $0) }
+            .sheet(isPresented: $newTask) { NewTaskSheet() }
+            .sheet(isPresented: $newAgent) { NewAgentSheet() }
         }
     }
 
@@ -104,6 +117,42 @@ struct HomeView: View {
         }
     }
 
+    @ViewBuilder private var pinnedChats: some View {
+        let list = store.agents.filter { store.pinned.contains($0.id) }
+        if !list.isEmpty {
+            VStack(alignment: .leading, spacing: 10) {
+                SectionLabel(text: "Chats épinglés")
+                VStack(spacing: 0) {
+                    ForEach(Array(list.enumerated()), id: \.element.id) { i, a in
+                        NavigationLink { ChatView(agent: a) } label: { ChatRow(agent: a) }
+                        if i < list.count - 1 { Divider1().padding(.leading, 62) }
+                    }
+                }
+                .glassPanel(14)
+            }
+        }
+    }
+
+    @ViewBuilder private var attention: some View {
+        let list = store.issues.filter { $0.status == "blocked" }
+        if !list.isEmpty {
+            VStack(alignment: .leading, spacing: 10) {
+                SectionLabel(text: "Bloquées", trailing: "\(list.count)")
+                IssueList(issues: Array(list.prefix(4)))
+            }
+        }
+    }
+
+    @ViewBuilder private var finished: some View {
+        let list = store.issues.filter { $0.status == "done" }.sorted { ($0.updatedAt ?? "") > ($1.updatedAt ?? "") }
+        if !list.isEmpty {
+            VStack(alignment: .leading, spacing: 10) {
+                SectionLabel(text: "Terminées récemment")
+                IssueList(issues: Array(list.prefix(3)))
+            }
+        }
+    }
+
     @ViewBuilder private var running: some View {
         let active = store.agents.filter { $0.status == "running" }
         if !active.isEmpty {
@@ -132,7 +181,7 @@ struct HomeView: View {
     }
 
     @ViewBuilder private var recent: some View {
-        let list = Array(store.openIssues.prefix(6))
+        let list = Array(store.openIssues.filter { $0.status != "blocked" }.prefix(6))
         if !list.isEmpty {
             VStack(alignment: .leading, spacing: 10) {
                 SectionLabel(text: "Tâches récentes")
