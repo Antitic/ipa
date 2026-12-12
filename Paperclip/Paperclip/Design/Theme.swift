@@ -48,28 +48,95 @@ extension Font {
     }
 }
 
-// MARK: - Surfaces
+// MARK: - Fond (le verre a besoin de matière à réfracter, en restant dans les gris Paperclip)
 
-struct CardModifier: ViewModifier {
-    var padding: CGFloat = 14
-    func body(content: Content) -> some View {
-        content
-            .padding(padding)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color.pcCard, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(Color.pcBorder, lineWidth: 1))
+struct Backdrop: View {
+    @State private var drift = false
+
+    var body: some View {
+        ZStack {
+            Color.pcBackground
+            orb(Color.white, 0.10, 320, -140, -300, 30, 26)
+            orb(Color.stProgress, 0.16, 300, 170, -120, -26, 30)
+            orb(Color.stReview, 0.13, 320, -120, 240, 24, -28)
+            orb(Color.white, 0.07, 260, 150, 420, -20, -24)
+        }
+        .ignoresSafeArea()
+        .onAppear {
+            withAnimation(.easeInOut(duration: 12).repeatForever(autoreverses: true)) { drift = true }
+        }
+    }
+
+    private func orb(_ c: Color, _ op: Double, _ size: CGFloat, _ x: CGFloat, _ y: CGFloat, _ dx: CGFloat, _ dy: CGFloat) -> some View {
+        Circle()
+            .fill(c.opacity(op))
+            .frame(width: size, height: size)
+            .blur(radius: 80)
+            .offset(x: x + (drift ? dx : -dx), y: y + (drift ? dy : -dy))
     }
 }
 
-extension View {
-    func card(_ padding: CGFloat = 14) -> some View { modifier(CardModifier(padding: padding)) }
+// MARK: - Liquid Glass (iOS 26), repli matériau sinon
 
-    /// Fond de page + barre de navigation sombre.
+struct GlassSurface<S: Shape>: ViewModifier {
+    var shape: S
+    var tint: Color?
+    var interactive: Bool
+
+    func body(content: Content) -> some View {
+        #if compiler(>=6.2)
+        if #available(iOS 26.0, *) {
+            content.glassEffect(makeGlass(tint, interactive), in: shape)
+        } else {
+            fallback(content)
+        }
+        #else
+        fallback(content)
+        #endif
+    }
+
+    private func fallback(_ content: Content) -> some View {
+        content
+            .background(.ultraThinMaterial, in: shape)
+            .background((tint ?? .clear).opacity(0.5), in: shape)
+            .overlay(shape.stroke(LinearGradient(colors: [.white.opacity(0.28), .white.opacity(0.05)],
+                                                 startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 1))
+    }
+}
+
+#if compiler(>=6.2)
+@available(iOS 26.0, *)
+func makeGlass(_ tint: Color?, _ interactive: Bool) -> Glass {
+    var g = Glass.regular
+    if let tint { g = g.tint(tint) }
+    if interactive { g = g.interactive() }
+    return g
+}
+#endif
+
+extension View {
+    /// Panneau en verre (cartes, listes).
+    func glassPanel(_ radius: CGFloat = 20, tint: Color? = nil, interactive: Bool = false) -> some View {
+        modifier(GlassSurface(shape: RoundedRectangle(cornerRadius: radius, style: .continuous), tint: tint, interactive: interactive))
+    }
+    func glassCapsule(tint: Color? = nil, interactive: Bool = false) -> some View {
+        modifier(GlassSurface(shape: Capsule(), tint: tint, interactive: interactive))
+    }
+    func glassCircle(tint: Color? = nil, interactive: Bool = false) -> some View {
+        modifier(GlassSurface(shape: Circle(), tint: tint, interactive: interactive))
+    }
+
+    func card(_ padding: CGFloat = 16) -> some View {
+        self.padding(padding)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .glassPanel()
+    }
+
+    /// Fond de page : backdrop animé, barres système en verre natif.
     func pcScreen() -> some View {
         self
-            .background(Color.pcBackground.ignoresSafeArea())
-            .toolbarBackground(Color.pcBackground, for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
+            .scrollContentBackground(.hidden)
+            .background(Backdrop())
             .toolbarColorScheme(.dark, for: .navigationBar)
     }
 }
@@ -80,22 +147,30 @@ struct PCButtonStyle: ButtonStyle {
     var full = true
 
     func makeBody(configuration: Configuration) -> some View {
-        let (bg, fg, border): (Color, Color, Color) = {
+        let fg: Color = {
             switch kind {
-            case .primary: return (.pcPrimary, .pcPrimaryFg, .clear)
-            case .secondary: return (.pcMuted, .pcFg, .pcBorder)
-            case .ghost: return (.clear, .pcFg, .pcBorder)
-            case .danger: return (Color.stBlocked.opacity(0.12), .stBlocked, Color.stBlocked.opacity(0.35))
+            case .primary: return .pcPrimaryFg
+            case .danger: return .stBlocked
+            default: return .pcFg
+            }
+        }()
+        let tint: Color? = {
+            switch kind {
+            case .primary: return .pcPrimary
+            case .danger: return Color.stBlocked.opacity(0.22)
+            case .secondary: return Color.white.opacity(0.08)
+            case .ghost: return nil
             }
         }()
         return configuration.label
-            .font(.inter(14, .medium))
+            .font(.inter(15, .semibold))
             .foregroundStyle(fg)
-            .padding(.horizontal, 14)
-            .frame(maxWidth: full ? .infinity : nil, minHeight: 40)
-            .background(bg, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(border, lineWidth: 1))
-            .opacity(configuration.isPressed ? 0.75 : 1)
+            .padding(.horizontal, 18)
+            .frame(maxWidth: full ? .infinity : nil, minHeight: 46)
+            .contentShape(Capsule())
+            .glassCapsule(tint: tint, interactive: true)
+            .scaleEffect(configuration.isPressed ? 0.97 : 1)
+            .animation(.spring(response: 0.3, dampingFraction: 0.7), value: configuration.isPressed)
     }
 }
 
@@ -104,10 +179,9 @@ struct PCField: ViewModifier {
         content
             .font(.inter(15))
             .foregroundStyle(Color.pcFg)
-            .padding(.horizontal, 12)
-            .frame(height: 42)
-            .background(Color.pcBackground, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(Color.pcBorder, lineWidth: 1))
+            .padding(.horizontal, 16)
+            .frame(height: 46)
+            .glassCapsule(tint: Color.black.opacity(0.25))
     }
 }
 
@@ -225,8 +299,8 @@ struct AgentAvatar: View {
                 .font(.inter(size * 0.42, .semibold))
                 .foregroundStyle(Color.pcFg)
                 .frame(width: size, height: size)
-                .background(Color.pcAccent, in: RoundedRectangle(cornerRadius: size * 0.28, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: size * 0.28, style: .continuous).strokeBorder(Color.pcBorder, lineWidth: 1))
+                .background(Color.white.opacity(0.10), in: RoundedRectangle(cornerRadius: size * 0.3, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: size * 0.3, style: .continuous).strokeBorder(Color.white.opacity(0.12), lineWidth: 1))
             if let status {
                 Circle().fill(agentStatusColor(status))
                     .frame(width: size * 0.3, height: size * 0.3)
@@ -256,7 +330,7 @@ struct SectionLabel: View {
 }
 
 struct Divider1: View {
-    var body: some View { Rectangle().fill(Color.pcBorder).frame(height: 1) }
+    var body: some View { Rectangle().fill(Color.white.opacity(0.08)).frame(height: 1) }
 }
 
 func euros(_ cents: Double?) -> String {

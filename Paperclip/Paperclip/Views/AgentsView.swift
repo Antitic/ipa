@@ -14,8 +14,7 @@ struct AgentsView: View {
                             if i < store.agents.count - 1 { Divider1().padding(.leading, 62) }
                         }
                     }
-                    .background(Color.pcCard, in: RoundedRectangle(cornerRadius: 8))
-                    .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(Color.pcBorder))
+                    .glassPanel(14)
                     if store.agents.isEmpty {
                         Text("Aucun agent dans cette société.").font(.inter(14)).foregroundStyle(Color.pcMutedFg)
                             .frame(maxWidth: .infinity).padding(.vertical, 40)
@@ -147,8 +146,7 @@ struct ChatsView: View {
                             if i < store.agents.count - 1 { Divider1().padding(.leading, 62) }
                         }
                     }
-                    .background(Color.pcCard, in: RoundedRectangle(cornerRadius: 8))
-                    .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(Color.pcBorder))
+                    .glassPanel(14)
                 }
                 .padding(16)
             }
@@ -270,7 +268,7 @@ struct MessageRow: View {
                 Text(md(message.text))
                     .font(.inter(15)).foregroundStyle(Color.pcFg)
                     .padding(.horizontal, 12).padding(.vertical, 9)
-                    .background(Color.pcAccent, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .glassPanel(20, tint: Color.white.opacity(0.14))
                     .opacity(message.pending ? 0.6 : 1)
                     .textSelection(.enabled)
             }
@@ -312,7 +310,7 @@ struct TypingDots: View {
             }
         }
         .padding(.horizontal, 12).padding(.vertical, 10)
-        .background(Color.pcCard, in: RoundedRectangle(cornerRadius: 12))
+        .glassCapsule()
         .onAppear { on = true }
     }
 }

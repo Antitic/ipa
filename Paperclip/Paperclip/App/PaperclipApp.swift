@@ -34,6 +34,15 @@ struct PaperclipApp: App {
 
 enum Appearance {
     static func apply() {
+        let titleFont = UIFont(name: "PCInter-SemiBold", size: 16) ?? .systemFont(ofSize: 16, weight: .semibold)
+        let largeFont = UIFont(name: "PCInter-Bold", size: 32) ?? .systemFont(ofSize: 32, weight: .bold)
+        if #available(iOS 26.0, *) {
+            // Barres en Liquid Glass natif : on ne touche qu'aux polices.
+            UINavigationBar.appearance().titleTextAttributes = [.foregroundColor: UIColor(Color.pcFg), .font: titleFont]
+            UINavigationBar.appearance().largeTitleTextAttributes = [.foregroundColor: UIColor(Color.pcFg), .font: largeFont]
+            UITextField.appearance().tintColor = UIColor(Color.pcFg)
+            return
+        }
         let bg = UIColor(Color.pcBackground)
         let fg = UIColor(Color.pcFg)
         let border = UIColor(Color.pcBorder)
@@ -102,6 +111,6 @@ struct RootView: View {
                 ConnectView()
             }
         }
-        .background(Color.pcBackground.ignoresSafeArea())
+        .background(Backdrop())
     }
 }

@@ -39,8 +39,8 @@ struct TasksView: View {
                                         .font(.inter(13, .medium))
                                         .foregroundStyle(filter == i ? Color.pcFg : Color.pcMutedFg)
                                         .padding(.horizontal, 12).frame(height: 30)
-                                        .background(filter == i ? Color.pcAccent : Color.clear, in: RoundedRectangle(cornerRadius: 7))
-                                        .overlay(RoundedRectangle(cornerRadius: 7).strokeBorder(filter == i ? Color.pcBorder : Color.clear))
+                                        .padding(.horizontal, 4)
+                                        .glassCapsule(tint: filter == i ? Color.white.opacity(0.16) : nil, interactive: true)
                                 }
                             }
                         }
@@ -97,8 +97,7 @@ struct NewTaskSheet: View {
                             .lineLimit(4...10)
                             .font(.inter(15)).foregroundStyle(Color.pcFg)
                             .padding(12)
-                            .background(Color.pcBackground, in: RoundedRectangle(cornerRadius: 8))
-                            .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(Color.pcBorder))
+                            .glassPanel(14)
                     }
                     VStack(alignment: .leading, spacing: 6) {
                         Text("Assigner à").font(.inter(13, .medium)).foregroundStyle(Color.pcFg)
@@ -134,7 +133,6 @@ struct NewTaskSheet: View {
             .onAppear { agentId = preset?.id }
         }
         .presentationDetents([.large])
-        .presentationBackground(Color.pcBackground)
     }
 
     private func chip(_ id: String?, _ name: String) -> some View {
@@ -145,8 +143,8 @@ struct NewTaskSheet: View {
             }
             .foregroundStyle(agentId == id ? Color.pcFg : Color.pcMutedFg)
             .padding(.horizontal, 10).frame(height: 32)
-            .background(agentId == id ? Color.pcAccent : Color.pcCard, in: RoundedRectangle(cornerRadius: 8))
-            .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(agentId == id ? Color.pcFg.opacity(0.5) : Color.pcBorder))
+            .padding(.horizontal, 4)
+            .glassCapsule(tint: agentId == id ? Color.white.opacity(0.18) : nil, interactive: true)
         }
     }
 }
@@ -198,7 +196,7 @@ struct IssueDetailView: View {
                         if let a { AgentAvatar(name: a.name, size: 24) }
                         else {
                             Image(systemName: "person.fill").font(.system(size: 11)).foregroundStyle(Color.pcMutedFg)
-                                .frame(width: 24, height: 24).background(Color.pcMuted, in: RoundedRectangle(cornerRadius: 7))
+                                .frame(width: 24, height: 24).background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 7))
                         }
                         VStack(alignment: .leading, spacing: 4) {
                             HStack(spacing: 6) {
@@ -274,16 +272,13 @@ struct Composer: View {
                     else { Image(systemName: "arrow.up").font(.system(size: 14, weight: .bold)) }
                 }
                 .foregroundStyle(Color.pcPrimaryFg)
-                .frame(width: 32, height: 32)
-                .background(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? Color.pcDim : Color.pcPrimary,
-                            in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                .frame(width: 36, height: 36)
+                .glassCircle(tint: text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? Color.pcDim : Color.pcPrimary, interactive: true)
             }
             .disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || sending)
             .padding(6)
         }
-        .background(Color.pcCard, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Color.pcBorder))
+        .glassPanel(18)
         .padding(.horizontal, 12).padding(.top, 8).padding(.bottom, 8)
-        .background(Color.pcBackground.opacity(0.96))
     }
 }

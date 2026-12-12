@@ -126,8 +126,7 @@ struct HomeView: View {
                         if i < active.count - 1 { Divider1().padding(.leading, 56) }
                     }
                 }
-                .background(Color.pcCard, in: RoundedRectangle(cornerRadius: 8))
-                .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(Color.pcBorder))
+                .glassPanel(14)
             }
         }
     }
@@ -220,8 +219,7 @@ struct IssueList: View {
                 if i < issues.count - 1 { Divider1().padding(.leading, 40) }
             }
         }
-        .background(Color.pcCard, in: RoundedRectangle(cornerRadius: 8))
-        .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(Color.pcBorder))
+        .glassPanel(14)
     }
 }
 

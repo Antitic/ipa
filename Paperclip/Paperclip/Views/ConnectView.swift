@@ -12,10 +12,9 @@ struct ConnectView: View {
         ScrollView {
             VStack(spacing: 28) {
                 VStack(spacing: 14) {
-                    PaperclipLogo(size: 44)
-                        .frame(width: 72, height: 72)
-                        .background(Color.pcCard, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Color.pcBorder))
+                    PaperclipLogo(size: 50)
+                        .frame(width: 92, height: 92)
+                        .glassPanel(28, tint: Color.white.opacity(0.06))
                     Text("Paperclip").font(.inter(26, .bold)).foregroundStyle(Color.pcFg)
                     Text("Connecte-toi à ton instance pour piloter tes agents.")
                         .font(.inter(14)).foregroundStyle(Color.pcMutedFg).multilineTextAlignment(.center)
@@ -40,8 +39,8 @@ struct ConnectView: View {
                                 Spacer()
                                 Text("Modifier").font(.inter(12, .medium)).foregroundStyle(Color.pcFg)
                             }
-                            .padding(.horizontal, 12).frame(height: 34)
-                            .background(Color.pcMuted, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                            .padding(.horizontal, 16).frame(height: 38)
+                            .glassCapsule(interactive: true)
                         }
                     }
                     field("E-mail") {
@@ -80,7 +79,7 @@ struct ConnectView: View {
                     .disabled(store.connecting)
                     .padding(.top, 4)
                 }
-                .card(18)
+                .padding(.horizontal, 2)
 
                 VStack(spacing: 10) {
                     if store.waitingApproval {
@@ -113,7 +112,7 @@ struct ConnectView: View {
             .padding(.bottom, 40)
         }
         .scrollDismissesKeyboard(.interactively)
-        .background(Color.pcBackground.ignoresSafeArea())
+        .background(Backdrop())
     }
 
     private func login() {

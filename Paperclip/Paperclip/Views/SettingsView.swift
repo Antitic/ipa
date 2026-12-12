@@ -108,8 +108,7 @@ struct SettingsView: View {
         VStack(alignment: .leading, spacing: 10) {
             SectionLabel(text: title, trailing: trailing)
             VStack(spacing: 0) { content() }
-                .background(Color.pcCard, in: RoundedRectangle(cornerRadius: 8))
-                .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(Color.pcBorder))
+                .glassPanel(14)
         }
     }
 
