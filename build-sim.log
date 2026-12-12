@@ -1,0 +1,804 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild -project Paperclip.xcodeproj -scheme Paperclip -configuration Debug -sdk iphonesimulator -destination "generic/platform=iOS Simulator" -derivedDataPath build-sim CODE_SIGNING_ALLOWED=NO build
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+    SDKROOT = iphonesimulator26.2
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'Paperclip' in project 'Paperclip' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Resources/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 315b68e5d98486b927114b62e8506311
+Build description path: /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/XCBuildData/315b68e5d98486b927114b62e8506311.xcbuilddata
+CreateBuildDirectory /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products
+    cd /Users/runner/work/ipa/ipa/Paperclip/Paperclip.xcodeproj
+    builtin-create-build-directory /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products
+
+CreateBuildDirectory /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex
+    cd /Users/runner/work/ipa/ipa/Paperclip/Paperclip.xcodeproj
+    builtin-create-build-directory /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex
+
+ClangStatCache /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk /Users/runner/work/ipa/ipa/Paperclip/build-sim/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache
+    cd /Users/runner/work/ipa/ipa/Paperclip/Paperclip.xcodeproj
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -o /Users/runner/work/ipa/ipa/Paperclip/build-sim/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator
+    cd /Users/runner/work/ipa/ipa/Paperclip/Paperclip.xcodeproj
+    builtin-create-build-directory /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip-537a7d0a0130a7efb6897b62782d0832-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/ipa/ipa/Paperclip/Paperclip.xcodeproj
+    write-file /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip-537a7d0a0130a7efb6897b62782d0832-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/ipa/ipa/Paperclip/Paperclip.xcodeproj
+    builtin-create-build-directory /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/ipa/ipa/Paperclip/Paperclip.xcodeproj
+    builtin-create-build-directory /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/runner/work/ipa/ipa/Paperclip/Paperclip.xcodeproj
+    builtin-create-build-directory /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip.hmap (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    write-file /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip.hmap
+
+WriteAuxiliaryFile /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip.DependencyStaticMetadataFileList (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    write-file /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip.DependencyMetadataFileList (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    write-file /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-project-headers.hmap (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    write-file /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-own-target-headers.hmap (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    write-file /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-generated-files.hmap (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    write-file /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-all-target-headers.hmap (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    write-file /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-all-non-framework-target-headers.hmap (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    write-file /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-DebugDylibPath-normal-x86_64.txt (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    write-file /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-DebugDylibPath-normal-x86_64.txt
+
+WriteAuxiliaryFile /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-DebugDylibPath-normal-arm64.txt (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    write-file /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-DebugDylibInstallName-normal-x86_64.txt (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    write-file /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-DebugDylibInstallName-normal-x86_64.txt
+
+WriteAuxiliaryFile /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-DebugDylibInstallName-normal-arm64.txt (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    write-file /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-DebugDylibInstallName-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip_const_extract_protocols.json (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    write-file /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip.SwiftFileList (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    write-file /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip.SwiftConstValuesFileList (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    write-file /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip.LinkFileList (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    write-file /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip-OutputFileMap.json (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    write-file /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip_const_extract_protocols.json (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    write-file /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip.SwiftFileList (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    write-file /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip.SwiftConstValuesFileList (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    write-file /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip.LinkFileList (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    write-file /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip-OutputFileMap.json (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    write-file /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip-OutputFileMap.json
+
+MkDir /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    /bin/mkdir -p /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app
+
+Ld /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Binary/__preview.dylib normal x86_64 (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -O0 -L/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator -F/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator -install_name @rpath/Paperclip.debug.dylib -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip_dependency_info.dat -o /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Binary/__preview.dylib
+
+Ld /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Binary/__preview.dylib normal arm64 (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -O0 -L/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator -F/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator -install_name @rpath/Paperclip.debug.dylib -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip_dependency_info.dat -o /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Binary/__preview.dylib
+
+MkDir /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/assetcatalog_output/unthinned (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    /bin/mkdir -p /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/assetcatalog_output/thinned (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    /bin/mkdir -p /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/assetcatalog_output/thinned
+
+GenerateAssetSymbols /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Resources/Assets.xcassets (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/actool /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Resources/Assets.xcassets --compile /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/assetcatalog_generated_info.plist --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --minimum-deployment-target 17.0 --platform iphonesimulator --bundle-identifier com.antitic.paperclip --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CpResource /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app/PCMono-SemiBold.ttf /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Resources/Fonts/PCMono-SemiBold.ttf (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Resources/Fonts/PCMono-SemiBold.ttf /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app
+
+CreateUniversalBinary /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app/__preview.dylib normal arm64\ x86_64 (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Binary/__preview.dylib /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Binary/__preview.dylib -output /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app/__preview.dylib
+
+CpResource /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app/PCMono-Regular.ttf /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Resources/Fonts/PCMono-Regular.ttf (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Resources/Fonts/PCMono-Regular.ttf /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app
+
+CpResource /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app/PCInter-SemiBold.ttf /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Resources/Fonts/PCInter-SemiBold.ttf (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Resources/Fonts/PCInter-SemiBold.ttf /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app
+
+CpResource /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app/PCInter-Regular.ttf /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Resources/Fonts/PCInter-Regular.ttf (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Resources/Fonts/PCInter-Regular.ttf /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app
+
+CpResource /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app/PCInter-Medium.ttf /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Resources/Fonts/PCInter-Medium.ttf (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Resources/Fonts/PCInter-Medium.ttf /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app
+
+CpResource /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app/PCInter-Bold.ttf /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Resources/Fonts/PCInter-Bold.ttf (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Resources/Fonts/PCInter-Bold.ttf /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app
+
+CpResource /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app/LICENSE-fonts.txt /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Resources/Fonts/LICENSE-fonts.txt (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Resources/Fonts/LICENSE-fonts.txt /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app
+
+CompileAssetCatalogVariant thinned /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Resources/Assets.xcassets (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/actool /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Resources/Assets.xcassets --compile /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --minimum-deployment-target 17.0 --platform iphonesimulator
+/* com.apple.actool.compilation-results */
+/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver Paperclip normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    builtin-SwiftDriver -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Paperclip -Onone -enforce-exclusivity\=checked @/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target x86_64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator -F /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/ipa/ipa/Paperclip/build-sim/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache -output-file-map /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-generated-files.hmap -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-own-target-headers.hmap -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-project-headers.hmap -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip-Swift.h -working-directory /Users/runner/work/ipa/ipa/Paperclip -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver Paperclip normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    builtin-SwiftDriver -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Paperclip -Onone -enforce-exclusivity\=checked @/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator -F /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/ipa/ipa/Paperclip/build-sim/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache -output-file-map /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-generated-files.hmap -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-own-target-headers.hmap -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-project-headers.hmap -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip-Swift.h -working-directory /Users/runner/work/ipa/ipa/Paperclip -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/ptrauth-DV4DO9LX2TOJ7ICSN63S7TH4A.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/SwiftShims-2IEXYVYWHT4APLBFL1H9ZBKW.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/ptrcheck-AVT9Q43FJOD4NP5N221RLSFVN.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/SwiftShims-4UT5W62H7BACMTVKLYD1AQ3D6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/_AvailabilityInternal-50OQ4ZH9XA841J2HPP8K0QC2D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/_Builtin_stdarg-11RALDAZZNRLDHMPYHRA8K377.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/_SwiftConcurrencyShims-83MTLB6YI6GLZMCTLCGZNH9RP.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/DeveloperToolsSupport-9SSOQE3ZN9A59KG4JLTZACAQG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/_SwiftConcurrencyShims-9ZQD5G41U937C9BKXG61U037K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/DeveloperToolsSupport-79DZGOI6XQJSACU88G3FLZ1RD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/_Builtin_float-DYI81IJDYLZ2YX7BD67C81YTF.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/_Builtin_stdarg-CINX4IONP0D18ACOOGMIQVTA1.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/_Builtin_float-D2T2OOZK7MU9SDVPF7WRVX4PL.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/_AvailabilityInternal-AB7CUYF7047H8HIFYQ46SFLMG.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/_Builtin_stddef-52OSZ8D203YWXU3O8C9QLA9RJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/_Builtin_stdbool-EXZ2XWJSVBV52410MDE7M9BKF.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/_Builtin_stdbool-5CSS26DXOTOW2RKCB3JI91L2S.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/_Builtin_stddef-10S94W539IJCWVQPVIDZM37LP.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/ptrauth-ACE3CMI9CXEB6DLNW5WLTK114.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/_DarwinFoundation1-5NO8LVON8MNCW6L9ZUYU76GR6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/ptrcheck-A3E94FC5RK5QM0LGPYKF231TN.pcm
+
+LinkAssetCatalog /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Resources/Assets.xcassets (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    builtin-linkAssetCatalog --thinned /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app --plist-output /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app/Assets.car (in target 'Paperclip' from project 'Paperclip')
+note: Emplaced /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app/AppIcon76x76@2x~ipad.png (in target 'Paperclip' from project 'Paperclip')
+note: Emplaced /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app/AppIcon60x60@2x.png (in target 'Paperclip' from project 'Paperclip')
+
+ProcessInfoPlistFile /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app/Info.plist /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Info.plist (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    builtin-infoPlistUtility /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/assetcatalog_generated_info.plist -o /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app/Info.plist
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/_DarwinFoundation1-8PNE4ZLCCD7FID30JKEXT6DYG.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/_DarwinFoundation2-5I3RHJ4LG9AGO3CMTJ9R34VG7.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/_Builtin_limits-6H6JPEDL1X7A6DZZVX01W1Z3V.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/ExtensionFoundation-7CE1U2C4I3GZVV1LQKHFE2ZYT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/_Builtin_limits-EXB182QMAYFU0A8SOW7WL2PRO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/ExtensionFoundation-7IM5ZII4FMP7TRSZN56MCGU9K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/_DarwinFoundation2-EYNNTFSHI1KMGVGJSIGNC8ID7.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/sys_types-A4CTJDEME5YW0Q8T579RRKFUE.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/_Builtin_tgmath-1MQQJYIMBZANJ4I120CN7D0RH.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/_Builtin_stdint-28752O3TEWLAWO7GBVWP18GFR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/_Builtin_stdint-1SRW6KUE4BWB3L4547X3OM509.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/sys_types-6VH7UJOG9ZO7HA6N1JFOJYEOW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/_Builtin_tgmath-6VP0Y2E9DXA7NJP2VU8W3RWOH.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/_Builtin_stdatomic-7PX2DZZUHAMROM1ESTUKELS7P.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/_DarwinFoundation3-8RJOE065WA64J6O8NZU72E0GU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/_Builtin_stdatomic-31QSIYY0AFJX4U3Y99X3MTRS0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/_Builtin_intrinsics-16WIEEWRFEIIH381DFYP80RC3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/_DarwinFoundation3-8WQPVQUJGC1K85D6GUR1Z8Q7W.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/_Builtin_inttypes-AKOIDZLI2OVVLS65AK65AYCVJ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/_Builtin_intrinsics-7L29Q90IP5P8D13AFWYOT6UGP.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/Darwin-9CATKG6OAJ1EW5H2WTRM2VZKE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/_Builtin_inttypes-1A32Z0R2VZCSHYP8EHOAP4JA9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/simd-64TVJG30SY50758JVU76VECKX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/Darwin-660PYMGCEINT1IUDL63NE9ZJU.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/MachO-6C08XJC5Q59ENEUX2K0LX3A7J.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/ObjectiveC-444XBLLVDTS1QVK2SFPFZZ3VR.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/simd-9E8Y9O2RWFSGVO3AKBKZPCB0Q.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/os_object-EUBPTTJBLZ1G1AKQR2QAVBGOX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/MachO-48YB0L1LUJICTFELHBQPDP70N.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/os_workgroup-8D90L1RRO4Q6MJAZGCQRW5BOQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/ObjectiveC-2M392U0B7UEPFIBBQ42VZ9O35.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/Spatial-785P76FJGJ3SYZPN7RYCUAC25.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/Dispatch-BIKWJVCBNW9H4ZL0JNWVKFCP1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/os_object-6AA3WR80TF63AP8ZQTGY2RYQX.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/XPC-4BNYLZDBJAGTYOXVISF1E37BB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/os_workgroup-AVHSZTVZG59NX82IZ1344FMH8.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/CoreFoundation-3NXS2JX7X3YC62TC1X35F8MVW.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/os-CVPK9YSWW48TIAHF5T4U89Z45.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/Dispatch-22AYYQO4JKJX20UUHOECSIYV9.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/Spatial-O52X6S0L5NUPSQW3ZV3TBVTF.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/dnssd-8H9FUHKP856J1GZS9C7LMII3Y.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/Security-C7KQJQVEGQPMIZMP7ZF2QHRUX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/dnssd-9ZHD515CTABZQDU1TCIBI7SPX.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/CoreAudioTypes-39SBOGPPRESVPPB90Z0SUKLQ5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/XPC-A4CLVGRLIWING1XS0KMSFTCDD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/CoreFoundation-C2IWUPWVCSSZCCN0NEJCAB8C1.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/CoreAudio-1QGEZLDW2LX8RXSHKIMJ1XNMQ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/CoreGraphics-GJRJXI3NHCCS1P8CQJFMDGNP.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/CFNetwork-2MNLICEAJYA4H39D1IMXWPAA4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/os-8ANPBNVR8IS0EQF1VE0BEFUIK.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/ImageIO-29SWG9OQV84BZIOEWNIEFB5HD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/CFNetwork-494ORH9A0F3M0MBHX9WW0D4OR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/CoreAudioTypes-DIPR2QPWV1BZ3ZV13CCASNCEK.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/Foundation-3LGIG7PVH79256UGIOQO0A0V8.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/CoreText-XCYTF8Z5F6QA8SGNXD6QHUNN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/Security-ELMX5W0QIBQZLF257SIYKD39V.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/CoreAudio-51QR0SXU049JEPLAL8CMVUYRI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/CoreGraphics-E3H0FSBRGWOKHEE4FILL9BHV1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/Foundation-1745U6VG33UUBT6INZ8L42XP8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/CoreText-8YURGSVK85RCAXU3LPKVVJQ3U.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/ImageIO-871CH6N9XNJLP1B8Z5YTCG3FX.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/DataDetection-95WTTU93H4EI1WTQSB2J6T3C2.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/CoreTransferable-5T90HY5F5BG5S6ETET5XXJMTG.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/UIUtilities-9BS15GO0WNJF7H6VYUUFI3U0N.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/_LocationEssentials-CING2N2M1PSR6RAO9E91BQKJB.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/Network-7KIV6NVD3U5KK4GI457TVTGHX.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/UserNotifications-219QVOMTE3XS0HMC1GWOS0ZO6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/UniformTypeIdentifiers-9R9RG9O84VM84NJ0AC6TNH0F5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/CoreMIDI-ENPT114OUXMSET02GR6C7QYJJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/DataDetection-2S2IU1WKVSIT5HNNHRLYF8IMA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/UIUtilities-91G2PXCGVDPKZ758GQZLVCTUW.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/CoreLocation-6UCQS6G8N0OX6E161YHBJIWF0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/OpenGLES-C7VVTHVPB2CHQ1EBDOAH19ZQW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/_LocationEssentials-74GVUBT28K6PUFTJM3PF9H0GU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/AudioToolbox-Q90PGIALK5BW4HJI6ETVBU1G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/UserNotifications-7X6UNRE29SP1NP8F33C3DDRUU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/CoreLocation-2LTDUJ0AONCM21NIO0TOJY0T.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/Symbols-AW6N9YYC8Y0EQRKJ70RXUMNYA.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/OSLog-466PPHZZMZVHIF5FS1G4X9EH5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/Symbols-8R6RXT050S7LSVMBTR1WR4JDL.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/IOSurface-CUV66UTGUGZH3OMF86FNKOB6H.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/Accessibility-5LQRHJRZ95RDTXG1M7YK84FCT.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/OpenGLES-EHHYASJXN3HDF05V3682GOFH7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/Accessibility-EUDSSBOO9HO1IO8B9CNC8CGA4.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/Metal-DHPQI5TMEO3Z47FIB1NR0AFJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/IOSurface-EZSGJ7M5E7W35ABANQVZ30MRW.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/AVRouting-97JONCQ395NHKW73QG0GR2X90.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/CoreData-7PT2QVHG8ZYL7JBT0A2FXIAXZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/Metal-69JFYKMFOZ09DAKZWS0O9J05J.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/CoreData-3LU8AUSL9QKZX1JU5UZ0HSU6N.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/CoreVideo-2TC0OKVB3MPZ0JIMNEJDX907I.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/FileProvider-6RDU07DSRCWXJPWRYLW1BKV33.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/OSLog-B57KU6325W0DSS517AHFILIVI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/CoreVideo-83TRDHKN86V2B04Q0E83PIR0C.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/QuartzCore-3OG4UZFNP6MC9IR7OV2PX2NRU.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/CoreMedia-DHN0T0FGC0TKC8QRO64UR0FR2.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/CoreMIDI-7R7BHDVBDP6KLJJHIWIQ2DDNX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/QuartzCore-5GYBWW915KRFCCNSOXKUFQ6W2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/CoreMedia-4E1EZZ0PDLN76IBBCLLS3MEK4.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/SwiftUICore-6WY34YQKET1L1HNRES3M2RSIN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/FileProvider-3HI9T08VX6XJ0UKZR1OUN8F6H.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/AudioToolbox-91ZGC9XJBRA1TNM4KBDASNJE8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/SwiftUICore-E67SYU3P3TLO5WGE243BLB3UF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/MediaToolbox-152TLIFB60LJSCF6943G8F7Q8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/AVFAudio-9WEUVFKMJ8W7DXMHB66719057.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/CoreImage-5PET0XUH3IFGMS13XVJRC46DX.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/UniformTypeIdentifiers-56GDZ4FIP1LN7RLRRW6QPD286.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/AVFAudio-4WWM6QP4NHP46JUG9TL1BHJNK.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/MediaToolbox-C6Q0QEX0PXHOQCZ55QVUSH21X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/Network-BC6QDO0IEPXINUQYNX0LN95Z7.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/UIKit-BEB6A2HOQXP2NCA4KG0XIRHNF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/CoreImage-CN6ZRW0HN6PUQVMKH3HCVOUKR.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/AVFoundation-323IUB31YYBBV9V72JC6WI9NN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/AVRouting-1NOKC78SSBQJ3863YS4RF7CTW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/UIKit-58BZ5N28AMR2BFRGY1AFMN125.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/AVFoundation-CHS2YPW10CI7YK6CVW1BSO1JI.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/Speech-EIJ9MI4PVHWQ5O3PTWYWVAXSN.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/SwiftUI-3KP7AGTVGE637709HOOJT5NR4.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/Photos-3O3KD7WQW3GK6KNE46TDSF9CQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/Photos-F2C7B241A50AMAWDYYO7H1B0C.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/Speech-9QAY8WK5330U9929K6CMP1L6I.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/PhotosUI-2GM5IIZTTHHYD85IE3LY2WCKN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/CoreTransferable-AIEUB3X8X2993AI6BU8U3V16K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/PhotosUI-4EJKWEBF7QSFH5CDM56LTPER0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/SwiftUI-2V54ZXG9CCT7EJJ6L0X4ACT95.pcm
+
+SwiftEmitModule normal x86_64 Emitting\ module\ for\ Paperclip (in target 'Paperclip' from project 'Paperclip')
+EmitSwiftModule normal x86_64 (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    
+
+SwiftCompile normal x86_64 Compiling\ TasksView.swift,\ Theme.swift,\ Updater.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Views/TasksView.swift /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Design/Theme.swift /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Model/Updater.swift /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Paperclip' from project 'Paperclip')
+SwiftCompile normal x86_64 /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Views/TasksView.swift (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Design/Theme.swift (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Model/Updater.swift (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    
+
+SwiftCompile normal x86_64 Compiling\ API.swift,\ AgentsView.swift,\ ConnectView.swift,\ Demo.swift,\ HomeView.swift /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Model/API.swift /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Views/AgentsView.swift /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Views/ConnectView.swift /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Model/Demo.swift /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Views/HomeView.swift (in target 'Paperclip' from project 'Paperclip')
+SwiftCompile normal x86_64 /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Model/API.swift (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Views/AgentsView.swift (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Views/ConnectView.swift (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Model/Demo.swift (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Views/HomeView.swift (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ Paperclip (in target 'Paperclip' from project 'Paperclip')
+
+EmitSwiftModule normal arm64 (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    
+
+SwiftDriverJobDiscovery normal x86_64 Emitting module for Paperclip (in target 'Paperclip' from project 'Paperclip')
+
+SwiftDriver\ Compilation\ Requirements Paperclip normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Paperclip -Onone -enforce-exclusivity\=checked @/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target x86_64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator -F /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/ipa/ipa/Paperclip/build-sim/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache -output-file-map /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-generated-files.hmap -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-own-target-headers.hmap -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-project-headers.hmap -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip-Swift.h -working-directory /Users/runner/work/ipa/ipa/Paperclip -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for Paperclip (in target 'Paperclip' from project 'Paperclip')
+
+SwiftDriver\ Compilation\ Requirements Paperclip normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Paperclip -Onone -enforce-exclusivity\=checked @/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator -F /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/ipa/ipa/Paperclip/build-sim/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache -output-file-map /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-generated-files.hmap -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-own-target-headers.hmap -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-project-headers.hmap -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip-Swift.h -working-directory /Users/runner/work/ipa/ipa/Paperclip -experimental-emit-module-separately -disable-cmo
+
+SwiftCompile normal arm64 Compiling\ TasksView.swift,\ Theme.swift,\ Updater.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Views/TasksView.swift /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Design/Theme.swift /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Model/Updater.swift /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Paperclip' from project 'Paperclip')
+SwiftCompile normal arm64 /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Views/TasksView.swift (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    
+
+SwiftCompile normal arm64 /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Design/Theme.swift (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    
+
+SwiftCompile normal arm64 /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Model/Updater.swift (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    
+
+SwiftCompile normal arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    
+
+SwiftMergeGeneratedHeaders /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/DerivedSources/Paperclip-Swift.h /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip-Swift.h /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip-Swift.h (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip-Swift.h -arch x86_64 /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip-Swift.h -o /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/DerivedSources/Paperclip-Swift.h
+
+SwiftDriverJobDiscovery normal x86_64 Compiling TasksView.swift, Theme.swift, Updater.swift, GeneratedAssetSymbols.swift (in target 'Paperclip' from project 'Paperclip')
+
+Copy /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.swiftmodule/x86_64-apple-ios-simulator.swiftmodule /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip.swiftmodule (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip.swiftmodule /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.swiftmodule/x86_64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.swiftmodule/x86_64-apple-ios-simulator.swiftdoc /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip.swiftdoc (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip.swiftdoc /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.swiftmodule/x86_64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.swiftmodule/x86_64-apple-ios-simulator.abi.json /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip.abi.json (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip.abi.json /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.swiftmodule/x86_64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip.swiftmodule (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip.swiftmodule /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip.swiftdoc (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip.swiftdoc /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip.abi.json (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip.abi.json /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip.swiftsourceinfo (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip.swiftsourceinfo /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo
+
+Copy /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip.swiftsourceinfo (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip.swiftsourceinfo /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftCompile normal arm64 Compiling\ API.swift,\ AgentsView.swift,\ ConnectView.swift,\ Demo.swift,\ HomeView.swift /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Model/API.swift /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Views/AgentsView.swift /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Views/ConnectView.swift /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Model/Demo.swift /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Views/HomeView.swift (in target 'Paperclip' from project 'Paperclip')
+SwiftCompile normal arm64 /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Model/API.swift (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    
+
+SwiftCompile normal arm64 /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Views/AgentsView.swift (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    
+
+SwiftCompile normal arm64 /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Views/ConnectView.swift (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    
+
+SwiftCompile normal arm64 /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Model/Demo.swift (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    
+
+SwiftCompile normal arm64 /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Views/HomeView.swift (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    
+
+SwiftDriverJobDiscovery normal x86_64 Compiling API.swift, AgentsView.swift, ConnectView.swift, Demo.swift, HomeView.swift (in target 'Paperclip' from project 'Paperclip')
+
+SwiftCompile normal x86_64 Compiling\ Input.swift,\ Models.swift,\ PaperclipApp.swift,\ SettingsView.swift,\ Store.swift /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Model/Input.swift /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Model/Models.swift /Users/runner/work/ipa/ipa/Paperclip/Paperclip/App/PaperclipApp.swift /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Views/SettingsView.swift /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Model/Store.swift (in target 'Paperclip' from project 'Paperclip')
+
+SwiftCompile normal x86_64 /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Model/Input.swift (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Model/Models.swift (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/ipa/ipa/Paperclip/Paperclip/App/PaperclipApp.swift (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Views/SettingsView.swift (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Model/Store.swift (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    
+
+SwiftCompile normal arm64 Compiling\ Input.swift,\ Models.swift,\ PaperclipApp.swift,\ SettingsView.swift,\ Store.swift /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Model/Input.swift /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Model/Models.swift /Users/runner/work/ipa/ipa/Paperclip/Paperclip/App/PaperclipApp.swift /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Views/SettingsView.swift /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Model/Store.swift (in target 'Paperclip' from project 'Paperclip')
+
+SwiftCompile normal arm64 /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Model/Input.swift (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    
+
+SwiftCompile normal arm64 /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Model/Models.swift (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    
+
+SwiftCompile normal arm64 /Users/runner/work/ipa/ipa/Paperclip/Paperclip/App/PaperclipApp.swift (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    
+
+SwiftCompile normal arm64 /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Views/SettingsView.swift (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    
+
+SwiftCompile normal arm64 /Users/runner/work/ipa/ipa/Paperclip/Paperclip/Model/Store.swift (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling TasksView.swift, Theme.swift, Updater.swift, GeneratedAssetSymbols.swift (in target 'Paperclip' from project 'Paperclip')
+
+SwiftDriverJobDiscovery normal x86_64 Compiling Input.swift, Models.swift, PaperclipApp.swift, SettingsView.swift, Store.swift (in target 'Paperclip' from project 'Paperclip')
+
+SwiftDriver\ Compilation Paperclip normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    builtin-Swift-Compilation -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Paperclip -Onone -enforce-exclusivity\=checked @/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target x86_64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator -F /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/ipa/ipa/Paperclip/build-sim/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache -output-file-map /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-generated-files.hmap -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-own-target-headers.hmap -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-project-headers.hmap -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip-Swift.h -working-directory /Users/runner/work/ipa/ipa/Paperclip -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Binary/Paperclip.debug.dylib normal x86_64 (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -O0 -L/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator -F/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator -filelist /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip.LinkFileList -install_name @rpath/Paperclip.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip.swiftmodule @/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip-linker-args.resp -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -o /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Binary/Paperclip.debug.dylib
+
+SwiftDriverJobDiscovery normal arm64 Compiling Input.swift, Models.swift, PaperclipApp.swift, SettingsView.swift, Store.swift (in target 'Paperclip' from project 'Paperclip')
+
+ConstructStubExecutorLinkFileList /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-ExecutorLinkFileList-normal-x86_64.txt (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    construct-stub-executor-link-file-list /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Binary/Paperclip.debug.dylib /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-ExecutorLinkFileList-normal-x86_64.txt
+note: Using stub executor library with Swift entry point. (in target 'Paperclip' from project 'Paperclip')
+
+Ld /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Binary/Paperclip normal x86_64 (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios17.0-simulator -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -O0 -L/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator -F/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-DebugDylibPath-normal-x86_64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-DebugDylibInstallName-normal-x86_64.txt -Xlinker -filelist -Xlinker /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-ExecutorLinkFileList-normal-x86_64.txt /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Binary/Paperclip.debug.dylib -o /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Binary/Paperclip
+
+SwiftDriverJobDiscovery normal arm64 Compiling API.swift, AgentsView.swift, ConnectView.swift, Demo.swift, HomeView.swift (in target 'Paperclip' from project 'Paperclip')
+
+SwiftDriver\ Compilation Paperclip normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    builtin-Swift-Compilation -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Paperclip -Onone -enforce-exclusivity\=checked @/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator -F /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/ipa/ipa/Paperclip/build-sim/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache -output-file-map /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/ipa/ipa/Paperclip/build-sim/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-generated-files.hmap -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-own-target-headers.hmap -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-project-headers.hmap -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip-Swift.h -working-directory /Users/runner/work/ipa/ipa/Paperclip -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Binary/Paperclip.debug.dylib normal arm64 (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -O0 -L/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator -F/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator -filelist /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip.LinkFileList -install_name @rpath/Paperclip.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip.swiftmodule @/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip-linker-args.resp -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -o /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Binary/Paperclip.debug.dylib
+
+CreateUniversalBinary /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app/Paperclip.debug.dylib normal arm64\ x86_64 (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Binary/Paperclip.debug.dylib /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Binary/Paperclip.debug.dylib -output /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app/Paperclip.debug.dylib
+
+ConstructStubExecutorLinkFileList /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-ExecutorLinkFileList-normal-arm64.txt (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    construct-stub-executor-link-file-list /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Binary/Paperclip.debug.dylib /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'Paperclip' from project 'Paperclip')
+
+Ld /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Binary/Paperclip normal arm64 (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -O0 -L/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator -F/Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip-ExecutorLinkFileList-normal-arm64.txt /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Binary/Paperclip.debug.dylib -o /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Binary/Paperclip
+
+CreateUniversalBinary /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app/Paperclip normal arm64\ x86_64 (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Binary/Paperclip /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Binary/Paperclip -output /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app/Paperclip
+
+CopySwiftLibs /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app/Paperclip.debug.dylib --scan-folder /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app/Frameworks --scan-folder /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app/PlugIns --scan-folder /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app/SystemExtensions --scan-folder /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.DSDxtW/Metal.xctoolchain --toolchain /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.DSDxtW/Metal.xctoolchain --module-name Paperclip --sdk-root /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk --xcode-version 17C529 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.antitic.paperclip --output /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app --target-triple arm64-apple-ios17.0-simulator --target-triple x86_64-apple-ios17.0-simulator --binary-file /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app/Paperclip --dependency-file /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip_dependency_info.dat --dependency-file /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip_dependency_info.dat --stringsdata-file /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --stringsdata-file /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip.SwiftFileList --source-file-list /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip.SwiftFileList --metadata-file-list /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/arm64/Paperclip.SwiftConstValuesFileList --swift-const-vals-list /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Objects-normal/x86_64/Paperclip.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-12 15:36:13.500 appintentsmetadataprocessor[5006:17308] Starting appintentsmetadataprocessor export
+2026-12-12 15:36:13.503 appintentsmetadataprocessor[5006:17308] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+AppIntentsSSUTraining (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app/Info.plist --temp-dir-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/ssu --bundle-id com.antitic.paperclip --product-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app --extracted-metadata-path /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app/Metadata.appintents --metadata-file-list /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Intermediates.noindex/Paperclip.build/Debug-iphonesimulator/Paperclip.build/Paperclip.DependencyMetadataFileList --archive-ssu-assets
+2026-12-12 15:36:13.530 appintentsnltrainingprocessor[5007:17314] Parsing options for appintentsnltrainingprocessor
+2026-12-12 15:36:13.531 appintentsnltrainingprocessor[5007:17314] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    builtin-RegisterExecutionPolicyException /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app
+
+Validate /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    builtin-validationUtility /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app (in target 'Paperclip' from project 'Paperclip')
+    cd /Users/runner/work/ipa/ipa/Paperclip
+    /usr/bin/touch -c /Users/runner/work/ipa/ipa/Paperclip/build-sim/Build/Products/Debug-iphonesimulator/Paperclip.app
+
+** BUILD SUCCEEDED **
+
