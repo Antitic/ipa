@@ -99,15 +99,17 @@ jobs:
           shot() { # nom, args...
             NAME=$1; shift
             xcrun simctl terminate "$DEV" com.antitic.paperclip 2>/dev/null || true
-            xcrun simctl launch "$DEV" com.antitic.paperclip -demo "$@" >/dev/null
+            xcrun simctl launch "$DEV" com.antitic.paperclip "$@" >/dev/null
             sleep 4
             xcrun simctl io "$DEV" screenshot "shots/$NAME.png"
           }
-          shot 1-accueil -tab 0
-          shot 2-agents -tab 1
-          shot 3-chat -tab 1 -chat YES
-          shot 4-taches -tab 2
-          shot 5-reglages -tab 3
+          shot 0-connexion
+          shot 1-accueil -demo -tab 0
+          shot 2-chats -tab 1 -demo
+          shot 3-chat -demo -tab 1 -chat YES
+          shot 4-taches -demo -tab 2
+          shot 5-agents -demo -tab 3
+          shot 6-reglages -demo -tab 4
           ls -la shots
       - name: Publier les captures et les journaux
         if: always()

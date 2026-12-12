@@ -37,6 +37,9 @@ final class APIClient {
         req.httpMethod = method
         req.timeoutInterval = 20
         req.setValue("application/json", forHTTPHeaderField: "Accept")
+        // Le garde CSRF de Paperclip exige une origine de confiance pour les requêtes de session.
+        req.setValue(baseURL, forHTTPHeaderField: "Origin")
+        req.setValue(baseURL + "/", forHTTPHeaderField: "Referer")
         if let token { req.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization") }
         if let body {
             req.httpBody = try JSONSerialization.data(withJSONObject: body)
@@ -44,7 +47,10 @@ final class APIClient {
         }
         let (data, resp) = try await URLSession.shared.data(for: req)
         if let h = resp as? HTTPURLResponse, !(200..<300).contains(h.statusCode) {
-            throw APIError.http(h.statusCode, String(data: data, encoding: .utf8) ?? "")
+            var msg = String(data: data, encoding: .utf8) ?? ""
+            if let o = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+               let m = (o["message"] as? String) ?? (o["error"] as? String) { msg = m }
+            throw APIError.http(h.statusCode, msg)
         }
         return data
     }

@@ -2,137 +2,288 @@ import SwiftUI
 
 struct TasksView: View {
     @EnvironmentObject var store: Store
-    @State private var filter = "run"
-    @State private var adding = false
+    @State private var filter = 0
+    @State private var newTask = false
+    @State private var search = ""
 
-    private let filters: [(String, String)] = [("run", "En cours"), ("val", "À valider"), ("done", "Finies"), ("all", "Toutes")]
-
-    private func count(_ f: String) -> Int {
-        f == "all" ? store.issues.count : store.issues.filter { $0.group == f }.count
-    }
+    private let filters = ["Ouvertes", "À valider", "Bloquées", "Terminées"]
 
     private var shown: [Issue] {
-        filter == "all" ? store.issues : store.issues.filter { $0.group == filter }
+        let base: [Issue]
+        switch filter {
+        case 1: base = store.issues.filter { $0.status == "in_review" }
+        case 2: base = store.issues.filter { $0.status == "blocked" }
+        case 3: base = store.issues.filter { ["done", "cancelled"].contains($0.status ?? "") }
+        default: base = store.openIssues
+        }
+        let q = search.trimmingCharacters(in: .whitespaces).lowercased()
+        let filtered = q.isEmpty ? base : base.filter {
+            ($0.title ?? "").lowercased().contains(q) || ($0.identifier ?? "").lowercased().contains(q)
+        }
+        return filtered.sorted { order($0) < order($1) }
+    }
+
+    private func order(_ i: Issue) -> Int {
+        ["in_progress": 0, "in_review": 1, "blocked": 2, "todo": 3, "backlog": 4, "done": 5, "cancelled": 6][i.status ?? ""] ?? 3
     }
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 16) {
-                    HStack {
-                        Text("Tâches").font(.system(size: 34, weight: .bold, design: .rounded))
-                        Spacer()
-                        Button { adding = true } label: {
-                            Image(systemName: "plus").font(.system(size: 18, weight: .bold)).foregroundStyle(Color.ink)
-                                .frame(width: 46, height: 46).glass(23, tint: Color.clip, interactive: true)
-                        }
-                    }
-                    .padding(.top, 8)
-
-                    ScrollView(.horizontal) {
-                        HStack(spacing: 8) {
-                            ForEach(filters, id: \.0) { f in
-                                Button { withAnimation(.snappy) { filter = f.0 } } label: {
-                                    Text("\(f.1) · \(count(f.0))")
-                                        .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                                        .foregroundStyle(filter == f.0 ? Color.ink : .white)
-                                        .padding(.horizontal, 16).frame(height: 40)
-                                        .glass(20, tint: filter == f.0 ? Color.clip : nil, interactive: true)
+                VStack(alignment: .leading, spacing: 14) {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 6) {
+                            ForEach(filters.indices, id: \.self) { i in
+                                Button { filter = i } label: {
+                                    Text(filters[i])
+                                        .font(.inter(13, .medium))
+                                        .foregroundStyle(filter == i ? Color.pcFg : Color.pcMutedFg)
+                                        .padding(.horizontal, 12).frame(height: 30)
+                                        .background(filter == i ? Color.pcAccent : Color.clear, in: RoundedRectangle(cornerRadius: 7))
+                                        .overlay(RoundedRectangle(cornerRadius: 7).strokeBorder(filter == i ? Color.pcBorder : Color.clear))
                                 }
                             }
                         }
-                        .padding(.vertical, 2)
                     }
-                    .scrollIndicators(.hidden)
-
-                    VStack(spacing: 12) {
-                        ForEach(shown) { card($0) }
-                        if shown.isEmpty {
-                            Text("Rien ici.").foregroundStyle(.white.opacity(0.6)).padding(.top, 40)
+                    if let e = store.error { ErrorBanner(text: e) }
+                    if shown.isEmpty {
+                        VStack(spacing: 8) {
+                            StatusIcon(status: "todo", size: 22)
+                            Text("Aucune tâche ici.").font(.inter(14)).foregroundStyle(Color.pcMutedFg)
                         }
+                        .frame(maxWidth: .infinity).padding(.vertical, 40)
+                    } else {
+                        IssueList(issues: shown)
                     }
                 }
-                .padding(.horizontal, 20)
-                .padding(.bottom, 30)
+                .padding(16)
             }
-            .scrollIndicators(.hidden)
-            .background(Backdrop())
+            .searchable(text: $search, prompt: "Rechercher une tâche")
             .refreshable { await store.refresh() }
-            .toolbar(.hidden, for: .navigationBar)
-            .sheet(isPresented: $adding) { NewTaskSheet().presentationDetents([.medium]) }
-        }
-    }
-
-    private func card(_ i: Issue) -> some View {
-        let agent = store.agent(i.assigneeAgentId)
-        let color: Color = i.status == "in_progress" ? .ok : i.status == "in_review" ? .warn : i.status == "blocked" ? .bad : .white.opacity(0.6)
-        return VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Text(i.identifier ?? "").font(.system(.caption, design: .monospaced)).foregroundStyle(.white.opacity(0.55))
-                Spacer()
-                Text(i.statusLabel).font(.system(.caption, design: .monospaced, weight: .medium)).foregroundStyle(color)
-            }
-            Text(i.title ?? "Sans titre")
-                .font(.system(.headline, design: .rounded, weight: .bold))
-                .fixedSize(horizontal: false, vertical: true)
-            HStack(spacing: 10) {
-                if let agent { AgentAvatar(name: agent.name, size: 28) }
-                GeometryReader { g in
-                    ZStack(alignment: .leading) {
-                        Capsule().fill(.white.opacity(0.14))
-                        Capsule().fill(Color.clip).frame(width: g.size.width * i.progress)
-                    }
+            .pcScreen()
+            .navigationTitle("Tâches")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { newTask = true } label: { Image(systemName: "plus") }
                 }
-                .frame(height: 6)
-                Text("\(Int(i.progress * 100)) %").font(.system(.caption, design: .monospaced)).foregroundStyle(.white.opacity(0.55))
             }
+            .navigationDestination(for: Issue.self) { IssueDetailView(issue: $0) }
+            .navigationDestination(for: Agent.self) { AgentDetailView(agent: $0) }
+            .sheet(isPresented: $newTask) { NewTaskSheet() }
         }
-        .padding(16)
-        .glass(26)
     }
 }
 
 struct NewTaskSheet: View {
     @EnvironmentObject var store: Store
     @Environment(\.dismiss) private var dismiss
+    var preset: Agent? = nil
     @State private var title = ""
-    @State private var agentId = ""
+    @State private var details = ""
+    @State private var agentId: String?
+    @State private var saving = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            Text("Nouvelle tâche").font(.system(.title2, design: .rounded, weight: .bold))
-            TextField("Que faut-il faire ?", text: $title)
-                .textFieldStyle(.plain)
-                .padding(.horizontal, 18).padding(.vertical, 14)
-                .glass(22)
-            ScrollView(.horizontal) {
-                HStack(spacing: 8) {
-                    ForEach(store.agents) { a in
-                        Button { agentId = a.id } label: {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Titre").font(.inter(13, .medium)).foregroundStyle(Color.pcFg)
+                        TextField("", text: $title, prompt: Text("Ex. Créer une VM Debian").foregroundColor(.pcDim)).pcField()
+                    }
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Description").font(.inter(13, .medium)).foregroundStyle(Color.pcFg)
+                        TextField("", text: $details, prompt: Text("Détails, contexte, critères…").foregroundColor(.pcDim), axis: .vertical)
+                            .lineLimit(4...10)
+                            .font(.inter(15)).foregroundStyle(Color.pcFg)
+                            .padding(12)
+                            .background(Color.pcBackground, in: RoundedRectangle(cornerRadius: 8))
+                            .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(Color.pcBorder))
+                    }
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Assigner à").font(.inter(13, .medium)).foregroundStyle(Color.pcFg)
+                        ScrollView(.horizontal, showsIndicators: false) {
                             HStack(spacing: 8) {
-                                AgentAvatar(name: a.name, size: 24)
-                                Text(a.name).font(.system(.subheadline, design: .rounded, weight: .semibold))
+                                chip(nil, "Personne")
+                                ForEach(store.agents) { chip($0.id, $0.name) }
                             }
-                            .foregroundStyle(.white)
-                            .padding(.horizontal, 12).frame(height: 42)
-                            .glass(21, tint: agentId == a.id ? Color.clip.opacity(0.45) : nil, interactive: true)
+                        }
+                    }
+                }
+                .padding(16)
+            }
+            .pcScreen()
+            .navigationTitle("Nouvelle tâche")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) { Button("Annuler") { dismiss() } }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        saving = true
+                        Task {
+                            let ok = await store.createIssue(title: title, description: details, agent: store.agent(agentId))
+                            saving = false
+                            if ok { dismiss() }
+                        }
+                    } label: {
+                        if saving { ProgressView() } else { Text("Créer").font(.inter(15, .semibold)) }
+                    }
+                    .disabled(title.trimmingCharacters(in: .whitespaces).isEmpty || saving)
+                }
+            }
+            .onAppear { agentId = preset?.id }
+        }
+        .presentationDetents([.large])
+        .presentationBackground(Color.pcBackground)
+    }
+
+    private func chip(_ id: String?, _ name: String) -> some View {
+        Button { agentId = id } label: {
+            HStack(spacing: 6) {
+                if id != nil { AgentAvatar(name: name, size: 18) }
+                Text(name).font(.inter(13, .medium))
+            }
+            .foregroundStyle(agentId == id ? Color.pcFg : Color.pcMutedFg)
+            .padding(.horizontal, 10).frame(height: 32)
+            .background(agentId == id ? Color.pcAccent : Color.pcCard, in: RoundedRectangle(cornerRadius: 8))
+            .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(agentId == id ? Color.pcFg.opacity(0.5) : Color.pcBorder))
+        }
+    }
+}
+
+// MARK: - Détail d'une tâche
+
+struct IssueDetailView: View {
+    @EnvironmentObject var store: Store
+    let issue: Issue
+    @State private var comments: [Comment] = []
+    @State private var draft = ""
+    @State private var sending = false
+    @State private var loadError: String?
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack(spacing: 8) {
+                        if let id = issue.identifier { Text(id).font(.mono(12)).foregroundStyle(Color.pcDim) }
+                        HStack(spacing: 5) {
+                            StatusIcon(status: issue.status, size: 12)
+                            Text(issue.statusLabel).font(.inter(12, .medium)).foregroundStyle(TaskStatus.color(issue.status))
+                        }
+                    }
+                    Text(issue.title ?? "Sans titre").font(.inter(22, .semibold)).foregroundStyle(Color.pcFg)
+                    if let a = store.agent(issue.assigneeAgentId) {
+                        NavigationLink(value: a) {
+                            HStack(spacing: 8) {
+                                AgentAvatar(name: a.name, status: a.status, size: 22)
+                                Text(a.name).font(.inter(13, .medium)).foregroundStyle(Color.pcFg)
+                                Text("· \(a.statusLabel)").font(.inter(13)).foregroundStyle(Color.pcMutedFg)
+                            }
+                        }
+                    }
+                }
+                if let d = issue.description, !d.isEmpty {
+                    Text(md(d)).font(.inter(14)).foregroundStyle(Color.pcFg.opacity(0.9)).textSelection(.enabled)
+                        .card()
+                }
+                SectionLabel(text: "Activité", trailing: comments.isEmpty ? nil : "\(comments.count)")
+                if let e = loadError { ErrorBanner(text: e) }
+                if comments.isEmpty && loadError == nil {
+                    Text("Pas encore de commentaire.").font(.inter(13)).foregroundStyle(Color.pcDim)
+                }
+                ForEach(comments) { c in
+                    let a = store.agent(c.authorAgentId)
+                    HStack(alignment: .top, spacing: 10) {
+                        if let a { AgentAvatar(name: a.name, size: 24) }
+                        else {
+                            Image(systemName: "person.fill").font(.system(size: 11)).foregroundStyle(Color.pcMutedFg)
+                                .frame(width: 24, height: 24).background(Color.pcMuted, in: RoundedRectangle(cornerRadius: 7))
+                        }
+                        VStack(alignment: .leading, spacing: 4) {
+                            HStack(spacing: 6) {
+                                Text(a?.name ?? "Toi").font(.inter(13, .semibold)).foregroundStyle(Color.pcFg)
+                                if let r = relativeDate(c.createdAt) { Text(r).font(.mono(11)).foregroundStyle(Color.pcDim) }
+                            }
+                            Text(md(c.body ?? "")).font(.inter(14)).foregroundStyle(Color.pcFg.opacity(0.92)).textSelection(.enabled)
                         }
                     }
                 }
             }
-            .scrollIndicators(.hidden)
-            Button("Assigner") {
-                let t = title.trimmingCharacters(in: .whitespaces)
-                guard !t.isEmpty else { return }
-                let a = store.agents.first { $0.id == agentId }
-                Task { await store.createIssue(title: t, agent: a); dismiss() }
-            }
-            .buttonStyle(GlassButtonStyle(prominent: true))
-            .frame(maxWidth: .infinity)
-            Spacer(minLength: 0)
+            .padding(16)
         }
-        .padding(24)
-        .background(Backdrop())
-        .preferredColorScheme(.dark)
+        .safeAreaInset(edge: .bottom) {
+            Composer(text: $draft, placeholder: "Commenter…", sending: sending) { send() }
+        }
+        .pcScreen()
+        .navigationBarTitleDisplayMode(.inline)
+        .task { await load() }
+        .refreshable { await load() }
+    }
+
+    private func load() async {
+        if store.demo { return }
+        guard let api = store.api else { return }
+        do {
+            let cs: [Comment] = try await api.list("/issues/\(issue.id)/comments")
+            comments = cs.sorted { ($0.createdAt ?? "") < ($1.createdAt ?? "") }
+            loadError = nil
+        } catch { loadError = error.localizedDescription }
+    }
+
+    private func send() {
+        let t = draft.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !t.isEmpty else { return }
+        if store.demo {
+            comments.append(Comment(id: UUID().uuidString, body: t, authorAgentId: nil, authorUserId: "me", createdAt: nil))
+            draft = ""
+            return
+        }
+        sending = true
+        Task {
+            defer { sending = false }
+            do {
+                _ = try await store.api?.raw("/issues/\(issue.id)/comments", method: "POST", body: ["body": t])
+                draft = ""
+                await load()
+            } catch { loadError = error.localizedDescription }
+        }
+    }
+}
+
+func md(_ s: String) -> AttributedString {
+    (try? AttributedString(markdown: s, options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace))) ?? AttributedString(s)
+}
+
+/// Zone de saisie en bas d'écran (chat et commentaires).
+struct Composer: View {
+    @Binding var text: String
+    var placeholder: String
+    var sending = false
+    var onSend: () -> Void
+
+    var body: some View {
+        HStack(alignment: .bottom, spacing: 8) {
+            TextField("", text: $text, prompt: Text(placeholder).foregroundColor(.pcDim), axis: .vertical)
+                .lineLimit(1...6)
+                .font(.inter(15)).foregroundStyle(Color.pcFg)
+                .padding(.horizontal, 12).padding(.vertical, 10)
+            Button(action: onSend) {
+                Group {
+                    if sending { ProgressView().tint(Color.pcPrimaryFg) }
+                    else { Image(systemName: "arrow.up").font(.system(size: 14, weight: .bold)) }
+                }
+                .foregroundStyle(Color.pcPrimaryFg)
+                .frame(width: 32, height: 32)
+                .background(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? Color.pcDim : Color.pcPrimary,
+                            in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+            }
+            .disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || sending)
+            .padding(6)
+        }
+        .background(Color.pcCard, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Color.pcBorder))
+        .padding(.horizontal, 12).padding(.top, 8).padding(.bottom, 8)
+        .background(Color.pcBackground.opacity(0.96))
     }
 }

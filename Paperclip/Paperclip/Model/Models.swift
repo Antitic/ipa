@@ -58,7 +58,8 @@ struct Agent: Codable, Identifiable, Hashable {
         case "paused": return "en pause"
         case "error": return "erreur"
         case "terminated": return "arrêté"
-        default: return "prêt"
+        case "pending_approval": return "à approuver"
+        default: return "inactif"
         }
     }
 
@@ -82,6 +83,11 @@ struct Issue: Codable, Identifiable, Hashable {
     var priority: String?
     var assigneeAgentId: String?
     var description: String?
+    var conversationAgentId: String? = nil
+    var updatedAt: String? = nil
+    var createdAt: String? = nil
+
+    var isChat: Bool { conversationAgentId != nil }
 
     var group: String {
         switch status ?? "" {
@@ -143,7 +149,13 @@ struct Comment: Codable, Identifiable, Hashable {
     var body: String?
     var authorAgentId: String?
     var authorUserId: String?
+    var authorType: String? = nil
     var createdAt: String?
+
+    var fromUser: Bool {
+        if let t = authorType { return t == "user" }
+        return authorUserId != nil && authorAgentId == nil
+    }
 }
 
 struct Dashboard: Codable {
@@ -161,4 +173,6 @@ struct ChatMessage: Identifiable, Hashable {
     var text: String
     var mine: Bool
     var card: [String]? = nil
+    var date: String? = nil
+    var pending = false
 }

@@ -1,0 +1,2 @@
+Inter (Rasmus Andersson) et Paper Mono — SIL Open Font License 1.1.
+Instances statiques générées depuis les polices variables servies par Paperclip.
