@@ -24,7 +24,7 @@ struct ConnectView: View {
                 VStack(alignment: .leading, spacing: 14) {
                     if showServer {
                         field("Serveur") {
-                            TextField("", text: $store.baseURL, prompt: Text("https://paperclip.exemple.xyz").foregroundColor(.pcDim))
+                            TextField("", text: $store.baseURL, prompt: Text(verbatim: "https://paperclip.exemple.xyz").foregroundColor(.pcDim))
                                 .keyboardType(.URL).textContentType(.URL)
                                 .textInputAutocapitalization(.never).autocorrectionDisabled()
                                 .focused($focus, equals: .server)
@@ -44,7 +44,7 @@ struct ConnectView: View {
                         }
                     }
                     field("E-mail") {
-                        TextField("", text: $store.email, prompt: Text("toi@exemple.com").foregroundColor(.pcDim))
+                        TextField("", text: $store.email, prompt: Text(verbatim: "toi@exemple.com").foregroundColor(.pcDim))
                             .keyboardType(.emailAddress).textContentType(.username)
                             .textInputAutocapitalization(.never).autocorrectionDisabled()
                             .focused($focus, equals: .email)

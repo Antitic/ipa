@@ -98,7 +98,7 @@ struct GlassSurface<S: Shape>: ViewModifier {
     private func fallback(_ content: Content) -> some View {
         content
             .background(.ultraThinMaterial, in: shape)
-            .background((tint ?? .clear).opacity(0.5), in: shape)
+            .background(tint ?? .clear, in: shape)
             .overlay(shape.stroke(LinearGradient(colors: [.white.opacity(0.28), .white.opacity(0.05)],
                                                  startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 1))
     }
